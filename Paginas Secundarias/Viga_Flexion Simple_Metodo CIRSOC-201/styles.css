@@ -97,3 +97,52 @@ button:hover {
     cursor: pointer;
     bac
 }
+
+
+
+/* ---- SECCION TABLAS ------ */
+table {
+    box-sizing: border-box;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: auto;
+    width: 92%;
+    color: #333;
+}
+
+th, td {
+    width: 90px;
+    text-align: center;
+    margin: 0;
+}
+
+
+td {
+    font-size: 0.92em;
+}
+
+
+
+
+.celda_significado {
+    width: 320px;
+}
+
+
+tr:nth-child(even){
+    background-color: #bbb;
+}
+
+tr:nth-child(odd){
+    background-color: #aaa;
+}
+
+
+#fila_encabezados{ 
+    background: #448;
+    border-radius: 6px 6px 0 0;
+    color: #ddd;
+    height: 28px;
+
+}

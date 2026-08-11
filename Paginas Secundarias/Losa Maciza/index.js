@@ -19,6 +19,7 @@ const carga_muerta = document.getElementById("input_qd");
 
 const carga_viva = document.getElementById("input_ql");
 
+
 //OBTENER LA SITUACION DE LOSA
 
 const opciones = document.querySelectorAll(".opcion");
@@ -26,6 +27,8 @@ const opciones = document.querySelectorAll(".opcion");
 const situacion_seleccionada = document.getElementById("situacion_seleccionada");
 
 const input_hidden = document.getElementById("valor_seleccionado");
+
+
 
 
 //FUNCION CON LA QUE OBTENDREMOS EL VALOR DE LA SITUACION DE LOSA Y CREAR EL EFECTO DE SELECCION
@@ -43,39 +46,91 @@ function obtener_situacion_losa(){
         input_hidden.value = id; //GUARDA EL VALOR EN INPUT HIDEN()
         });
     });
+    function tabla_kalmanok(){
+        let id = parseFloat(input_hidden.value);
+
+
+        switch(id){
+            case 1:
+                return {
+                    epsilon: [0.00, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00],
+                    CMx: [0.0965, 0.0892, 0.0820, 0.0750, 0.0683, 0.0619, 0.0560, 0.0506, 0.0456, 0.0410, 0.0368],
+                    CMy: [0.0174, 0.0210, 0.0243, 0.0273, 0.0298, 0.0318, 0.0334, 0.0348, 0.0359, 0.0365, 0.0368],
+                    Rx: [0.269, 0.268, 0.267, 0.266, 0.265, 0.263, 0.261, 0.259, 0.256, 0.253, 0.250],
+                    Ry: [0.731, 0.641, 0.566, 0.502, 0.450, 0.404, 0.364, 0.330, 0.300, 0.274, 0.250],
+                };
+            case 2:
+                return {
+                    epsilon: [0.00, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00],
+                    CMx: [0.0965, 0.0892, 0.0820, 0.0750, 0.0683, 0.0619, 0.0560, 0.0506, 0.0456, 0.0410, 0.0368],
+                    CMy: [0.0174, 0.0210, 0.0243, 0.0273, 0.0298, 0.0318, 0.0334, 0.0348, 0.0359, 0.0365, 0.0368],
+                    Rx: [0.269, 0.268, 0.267, 0.266, 0.265, 0.263, 0.261, 0.259, 0.256, 0.253, 0.250],
+                    Ry: [0.731, 0.641, 0.566, 0.502, 0.450, 0.404, 0.364, 0.330, 0.300, 0.274, 0.250],
+                };
+            case 3:
+                return {
+                    epsilon: [0.00, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00],
+                    CMx: [0.0965, 0.0892, 0.0820, 0.0750, 0.0683, 0.0619, 0.0560, 0.0506, 0.0456, 0.0410, 0.0368],
+                    CMy: [0.0174, 0.0210, 0.0243, 0.0273, 0.0298, 0.0318, 0.0334, 0.0348, 0.0359, 0.0365, 0.0368],
+                    Rx: [0.269, 0.268, 0.267, 0.266, 0.265, 0.263, 0.261, 0.259, 0.256, 0.253, 0.250],
+                    Ry: [0.731, 0.641, 0.566, 0.502, 0.450, 0.404, 0.364, 0.330, 0.300, 0.274, 0.250],
+                };
+            case 4:
+                return {
+                    epsilon: [0.00, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00],
+                    CMx: [0.0965, 0.0892, 0.0820, 0.0750, 0.0683, 0.0619, 0.0560, 0.0506, 0.0456, 0.0410, 0.0368],
+                    CMy: [0.0174, 0.0210, 0.0243, 0.0273, 0.0298, 0.0318, 0.0334, 0.0348, 0.0359, 0.0365, 0.0368],
+                    Rx: [0.269, 0.268, 0.267, 0.266, 0.265, 0.263, 0.261, 0.259, 0.256, 0.253, 0.250],
+                    Ry: [0.731, 0.641, 0.566, 0.502, 0.450, 0.404, 0.364, 0.330, 0.300, 0.274, 0.250],
+                };
+            default:
+                return "Hola";
+        };
     
+    };
+    let tabla = tabla_kalmanok();
+    /*
+    if(tabla){
+        document.write(tabla.CMx[0]);
+    }
+    else {
+        "Hola"
+    }*/
+    return tabla;
 }
 
 obtener_situacion_losa();
-//CREANDO LA TABLA
-//TABLA
+
+const tablas = obtener_situacion_losa();
 
 
 
-function tabla_kalmanok(){
-    let id = input_hidden.value;
-    if (id != 1){
-        let tabla_kalmanok = {
-            epsilon: [0.00, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00],
-            CMx: [0.0965, 0.0892, 0.0820, 0.0750, 0.0683, 0.0619, 0.0560, 0.0506, 0.0456, 0.0410, 0.0368],
-            CMy: [0.0174, 0.0210, 0.0243, 0.0273, 0.0298, 0.0318, 0.0334, 0.0348, 0.0359, 0.0365, 0.0368],
-            Rx: [0.269, 0.268, 0.267, 0.266, 0.265, 0.263, 0.261, 0.259, 0.256, 0.253, 0.250],
-            Ry: [0.731, 0.641, 0.566, 0.502, 0.450, 0.404, 0.364, 0.330, 0.300, 0.274, 0.250],
-        };
-    return tabla_kalmanok;
-    }
-};
-
-const tabla = tabla_kalmanok()
 
 
 //SE OBTIENE EL BOTON CALCULAR
+/*
+const aceptar_btn =  document.getElementById("aceptar_btn");
 
+*/
 const calcular_btn =  document.getElementById("calcular_btn");
 
+aceptar_btn.addEventListener("click", function(){
+        document.write(input_hidden.value);
+        calcular_btn.addEventListener("click", function(){
+            document.write("hola")
+        })
+
+});
+/*
+aceptar_btn.addEventListener("click", function(){
+    obtener_situacion_losa();
+    calcular_btn.addEventListener("click", function(){
+        document.write(tabla.CMx[6]);
+    });
+});
 
 
-
+/*
 
 
 
@@ -123,7 +178,7 @@ function valores_inputs(){ //OBTENIENDO LOS VALORES DE LOS INPUTS
         ql = 2;
     };
     //ESTOS VALORES SON LOS DEL EJEMPLO. NO SIEMPRE SON ESTOS:
-    let CMx = 0.0456; 
+    let CMx = tabla.CMx[8];
     let CMy = 0.0359;
     let CRx = 0.256;
     let CRy = 0.300;
@@ -133,8 +188,8 @@ function valores_inputs(){ //OBTENIENDO LOS VALORES DE LOS INPUTS
 
 
 
-
-
+/*--------- FUNCION DEL CALCULO CON LOS DATOS OBTENIDOS ----- */
+/*
 function calculo(){
     let [lx, ly, vh, vb, fc, fy, qd, ql, CMx, CMy, CRx, CRy] = valores_inputs(); //LOS VALORES LOS INPUTS
     let ß = (Math.max(lx, ly) / Math.min(lx, ly)).toFixed(2);
@@ -175,7 +230,11 @@ function calculo(){
     return [ß, h, qu, ε, Mx, My, Rx, Ry, d, Mu, Mn, mn, Ka, As, Asrealx, p, sepBarras, dy, Mny, mny, Kay, Asy, Asrealy, py];
 }
 
+/*--------------------------------------------------- */
 
+
+/*--------- FUNCION DEL CALCULO CON LOS DATOS OBTENIDOS ----- */
+/*
 function crear_tabla() {
     let [lx, ly, vh, vb, fc, fy, qd, ql, CMx, CMy, CRx, CRy] = valores_inputs(); //LOS VALORES LOS INPUTS
     let [ß, h, qu, ε, Mx, My, Rx, Ry, d, Mu, Mn, mn, Ka, As, Asrealx, p, sepBarras, dy, Mny, mny, Kay, Asy, Asrealy, py] = calculo(); //LOS VALORES DEL CALCULO
@@ -286,8 +345,13 @@ function crear_tabla() {
 
 //----SECCION 4 ACCION DEL BOTON ----
 
-
-
 calcular_btn.addEventListener("click", function(){
     crear_tabla();
-}, {once:true})
+}, {once:true});
+
+
+
+/*
+calcular_btn.addEventListener("click", function(){
+    crear_tabla();
+}, {once:true})*/
