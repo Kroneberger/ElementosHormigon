@@ -1,0 +1,203 @@
+* {
+    font-family: "Montserrat";
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background: linear-gradient(120deg, #0f1b23, #234, #345, #1a2a3a)
+}
+body {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    box-sizing: border-box;
+    margin: auto;
+    color: #222;
+    height: 100vh;
+}
+
+
+header {
+    width: 100%;
+    padding: 10px 0;
+    margin: auto;
+    background-color: #aab;
+    padding-bottom: 10px;
+}
+
+h1 {
+    text-align: center;
+    border-bottom: 3px solid #ccd;
+}
+
+main {
+    color: #dde;
+    flex: 1;
+}
+
+footer {
+    display: flex;
+    background: linear-gradient(45deg ,#2b2b2b, #3b3b3f);
+    height: 10vh; 
+    color: #aaa;
+    align-items: center;
+}
+
+footer div {
+    display: flex;
+    gap: 25px;
+    width: 95%;
+    margin: auto;
+}
+
+.footer__conteiner {
+    flex-direction: column;
+    gap: 0;
+}
+
+.hernankroneberger {
+    font-weight: 200;
+    font-size: 1.1em;
+    letter-spacing: 10%;
+    width: 50vw;
+    color: #bbb;
+}
+
+.footer__conteiner p{
+    font-weight: 300;
+    color: #999;
+    font-size: 0.9em;
+    margin-left: 4px;
+}
+
+.footer__conteiner p:hover {
+    text-shadow: 0 0 1px #4bfa;
+    cursor: pointer;
+}
+
+footer h5 {
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+nav {
+    display: flex;
+    background: inherit;
+    background: #257;
+    width: 80%;
+    margin: auto;
+    border-radius: 50px;
+    padding: 10px 0;
+
+}
+
+/*
+#nav__fondo {
+    display: flex;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    border-radius: 50px;
+}
+
+#nav__fondo div {
+    flex-grow: 1;
+}
+
+#nav__fondo div:hover {
+    background-color: #368;
+}
+
+#nav__fondo .der:hover {
+    border-radius: 0 10px 10px 0;
+}
+
+#nav__fondo .izq:hover {
+    border-radius: 10px 0 0 10px;
+}*/
+
+
+
+
+
+.menu {
+    display: flex;
+    list-style: none;
+    width: 100%;
+    margin: auto;
+    justify-content: space-around;
+}
+
+/*ESTILO A LAS LISTAS PRINCIPALES*/
+.lista_principal, .informacion {
+    border: none;
+    z-index: 200;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.lista_principal, p a{
+    position: relative;
+    display: inline-block;
+    color: #ccd;
+    transition: color 350ms ease;
+}
+
+.lista_principal:hover, p a:hover{
+    cursor: pointer;
+    color: #eef;
+}
+
+
+/* PARA CUANDO SE ABRE LOS MENUS DESPLEGABLES */ 
+
+.menu li:hover ul { /* ACA LO QUE SE HACE ES DECIR: CUANDO :hover UN ul, QUE ESTA ADENTRO DE OTRO ul, QUE ESTA ADENTRO DE UN nav, QUE EJECUTE PARA UN li ESTO: */
+    display: block;
+}
+
+.lista_principal ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ddf;
+    border-radius: 10px;
+    box-shadow: 0 0 9px #112;
+}
+
+.lista_principal ul li {
+    margin: 10px;
+    list-style: none; /* SACA LOS PUNTITOS */
+}
+
+.lista_hormigon ul li {
+    width: 200px;
+}
+
+
+
+/* PARA LOS a DENTRO DE LOS LI (OPCIONES  DE MENU DESPLEGABLE) */
+
+a{
+    text-decoration: none;
+}
+
+li a {
+    color: #233;
+    background-color: #4ae;
+    margin: 6px 10px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    transition: background 300ms ease-in-out;
+}
+
+li a:hover {
+    background: #4bf;
+}
+
+

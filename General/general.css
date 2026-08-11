@@ -1,0 +1,82 @@
+/* SECCION PAGINA GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat";
+}
+
+html {
+    background: linear-gradient(120deg, #0f1b23, #234, #345, #1a2a3a);
+    color: #dde;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* SECCION DEL header */
+
+header {
+    width: 100%;
+    background: #ddd;
+}
+
+h1 {
+    color: #222;
+    text-align: center;
+    text-transform: uppercase;
+    padding: 10px 0;
+}
+
+nav{
+    background-color: #234b;
+    width: 100%;
+    margin: auto;
+    padding: 10px 0;
+    border-bottom: 3px solid #234;
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+}
+
+li {
+    list-style: none;
+    text-transform: uppercase;
+    font-size: 1.05em;
+}
+
+a {
+    text-decoration: none;
+    color: #bbc;
+    transition: color 300ms ease;
+}
+
+a:hover {
+    color: #dde;
+}
+
+
+/* SECCION DEL MAIN */
+
+main {
+    flex: 1;
+}
+
+/* SECCION DEL FOOTER */
+
+footer {
+    background: #333;
+    bottom: 0;
+    height: 10vh;
+}
+
+
+
+
+

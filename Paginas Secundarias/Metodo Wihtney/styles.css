@@ -1,0 +1,132 @@
+html {
+    background: linear-gradient(#1a1a2a, #445) fixed;
+    margin: 0;
+    margin: 50px 0;
+    color: #ddd;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #222;
+    margin: 0;
+    width: 700px;
+    margin: auto;
+    box-sizing: border-box;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #999;
+}
+
+
+header {
+    position: relative;
+    background: #333;
+    color: #eee;
+    width: 100%;
+    left: 0;
+    top: 0;
+    border-radius: 10px 10px 0 0;
+}
+
+main {
+    width: 90%;
+    margin: auto;
+    padding: 20px 0;
+}
+
+section {
+    margin: 0;
+    margin: 50px 0;
+}
+
+.input__conteiner {
+    display: flex;
+    flex-direction: column;
+}
+
+.resultado__conteiner {
+
+}
+
+.resultado-final__conteiner {
+
+}
+
+h1 {
+    margin: 10px;
+    font-size: 1.5em;
+    padding: 10px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+h3 {
+    text-transform: capitalize;
+    text-decoration: underline;
+}
+
+label {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+input, select {
+    position: absolute;
+    right: 200px;
+    width: 100px;
+    height: 18px;
+    border: none;
+    border: 1px solid #ddd;
+    border-left: 2px solid #eee;
+    border-radius: 4px;
+}
+
+.button__conteiner {
+    width: 100%;
+    display: flex;
+}
+
+button {
+    height: 50px;
+    width: 200px;
+    font-size: 1.8em;
+    border-radius: 25px;
+    background-color: #102b4a;
+    color: #bbc;
+    transition: box-shadow 250ms ease-in-out,
+                background-color 250ms ease-in-out,
+                color 250ms ease-in-out,
+                border 250ms ease-in-out,
+                scale 50ms ease-in-out;
+    border: none;
+    border: 1px solid #cdcdcd;
+    font-weight: bold;
+    box-shadow: 0 0 7px #99a;
+    margin: auto;
+}
+
+button:hover {
+    cursor: pointer;
+    background-color: #1a315b;
+    border: 1px solid #ededed;
+    box-shadow: 0 0 9px #aab;
+    color: #ccd;
+}
+
+button:active {
+    /*background-color: #ededed;
+    color: #222;
+    border: 1px solid #111;*/
+    background-color: #254f7a;
+    color: #eef;
+    scale: 1.02;
+}
+
+h4 {
+    margin: 0;
+}
+
+select {
+    position: absolute;
+    left: 250px;
+    width: 50px;
+}

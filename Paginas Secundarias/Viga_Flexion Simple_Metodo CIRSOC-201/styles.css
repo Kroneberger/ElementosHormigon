@@ -1,0 +1,99 @@
+html{
+    background: linear-gradient(60deg, #1a1b34, #2c315d) fixed; 
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #ddd;
+    height: 100%;
+    padding:  50px 0;
+    margin: 0;
+}
+
+body {
+    box-sizing: border-box;
+    background: #1a1b34;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    margin: auto;
+    border: 1.8px solid #ddd;
+    padding: 0 20px 20px 20px;
+    position: relative;
+    box-shadow: 0 0 15px #aac;
+}
+
+header {
+    background: #0a0b1f;
+    border-radius: 15px 15px 0 0 ;
+    left: 0;
+    top: 0;
+    position: absolute;
+}
+
+main {
+    margin-top: 140px;
+}
+
+h1{
+    margin: 0;
+    margin: 10px 15px;
+    text-transform: uppercase;
+    font-size: 2.5vw;
+}
+h2{
+    text-decoration: underline;
+    font-size: 2.2vw;
+}
+
+h3 {
+    text-transform: uppercase;
+}
+
+.input__conteiner, .input__section {
+    display: flex;
+    flex-direction: column;
+}
+
+.input__conteiner {
+        margin-left: 10px;
+}
+
+label, input {
+    margin: 4px 0;
+}
+
+
+input {
+    position: absolute;
+    left: 55%;
+    max-width: 150px;
+    width: 18%;
+    min-width: 90px;
+    background: inherit;
+    border: .2mm solid #ddd;
+    border-left: 3px solid #ededed;
+    color: #ededed;
+}
+
+input:focus{
+    background-color: #1e1f3b;
+    outline: none;
+}
+
+.boton__conteiner {
+    width: 100%;
+}
+button {
+    display: flex;
+    align-self: center;
+    margin: auto;
+    margin-top: 20px;
+    border-radius: 20px;
+    border: none;
+    padding: 0;
+    padding: 6px 10px;
+    font-weight: bold;
+}
+
+button:hover {
+    cursor: pointer;
+    bac
+}

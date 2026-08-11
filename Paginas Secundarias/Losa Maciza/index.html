@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Losa Maciza | CIRSOC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Calculo de Losa maciza | CIRSOC 201-2005</h1>
+        <a href="../../index.html">PAGINA PRINCIPAL</a>
+    </header>
+    <main>
+        <section class="input__conteiner">
+            <h2>Secion 1: Datos para el Calculo</h2>
+            <h3>Datos Geometricos:</h3>
+            <label> Ingrese Largo X:
+                <input type="number" id="input_lx" placeholder="Ej: 3.50m ">
+            </label>
+            <label> Ingrese Largo Y:
+                <input type="number" id="input_ly" placeholder="Ej: 3.20m ">
+            </label>
+            <label> Ancho Viga:
+                <input type="number" id="input_vb" placeholder="Ej: 20cm">
+            </label>
+            <label> Alto Viga:
+                <input type="number" id="input_vh" placeholder="Ej: 40cm">
+            </label>
+            <h3>Datos de Materiales:</h3>
+            <label> Tipo de Hormigon:
+                <select id="tipo_hormigon">
+                    <option value="1.7">H17</option>
+                    <option value="2.1">H21</option>
+                    <option value="2.5">H25</option>
+                    <option value="3">H30</option>
+                </select>
+            </label>
+            <label> Fluencia del Acero:
+                <input type="number" id="input_fy" placeholder="Ej: 42Kn/cm² ">
+            </label>
+            <h3>Datos de Cargas:</h3>
+            <label> Carga Muerta:
+                <input type="number" id="input_qd" placeholder="Ej: 4Kn/m²">
+            </label>
+            <label> Carga viva:
+                <input type="number" id="input_ql" placeholder="Ej: 2Kn/m²">
+            </label>
+            <h3>Seleccione la situacion de apoyos de la losa:</h3>
+            <div class="situacion_losa__conteiner">
+                <div class="opcion" data-id="1" data-name="Libremente apoyada en todo el contorno.">
+                    <img src="Imagenes/TABLA 12.png" title="Libremente apoyada en todo el contorno." >
+                </div>
+                <div class="opcion" data-id="2" data-name="Libremente apoyada en tres lados y con el cuarto empotrado">
+                    <img src="Imagenes/TABLA 13.png" title="Libremente apoyada en tres lados y con el cuarto empotrado" >
+                </div>
+                <div class="opcion" data-id="3" data-name="Libremente apoyada en dos lados opuestos y empotrada en los dos restantes">
+                    <img src="Imagenes/TABLA 14.png" title="Libremente apoyada en dos lados opuestos y empotrada en los dos restantes" >
+                </div>
+                <div class="opcion" data-id="4" data-name="Libremente apoyada en dos lados contiguos y empotrada en los dos restantes">
+                    <img src="Imagenes/TABLA 15.png" title="Libremente apoyada en dos lados contiguos y empotrada en los dos restantes" >
+                </div>
+                <div class="opcion" data-id="5" data-name="Libremente apoyada en 3 lados contiguos y empotrada en el restante">
+                    <img src="Imagenes/TABLA 16.png" title="Libremente apoyada en 3 lados contiguos y empotrada en el restante" >
+                </div>
+                <div class="opcion" data-id="6" data-name="Empotrada en todo el contorno">
+                    <img src="Imagenes/TABLA 17.png" title="Empotrada en todo el contorno" >
+                </div>
+            </div>
+            <p id="situacion_seleccionada"></p>
+            <input type="hidden" id="valor_seleccionado">
+        </section>
+        <section class="button__conteiner">
+            <button id="calcular_btn">CALCULAR</button>
+        </section>
+        <section class="resultado__conteiner">
+            <h2>Seccion 2: Resultados</h2>
+            <h3>Datos del usuario</h3>
+            <table id="tabla_user"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <tr id="fila_encabezados">
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Unidad</th>
+                    <th class="celda_significado">Significado</th>
+                </tr>
+            </table>
+            <h3>Primeros Resultados</h3>
+            <table id="tabla_result"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <tr id="fila_encabezados">
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Unidad</th>
+                    <th class="celda_significado">Significado</th>
+                </tr>
+            </table>
+            <h3>Armadura Direccion en X</h3>
+            <table id="tabla_x"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <tr id="fila_encabezados">
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Unidad</th>
+                    <th class="celda_significado">Significado</th>
+                </tr>
+            </table>
+            <h3>Armadura Direccion en Y</h3>
+            <table id="tabla_y"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <tr id="fila_encabezados">
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Unidad</th>
+                    <th class="celda_significado">Significado</th>
+                </tr>
+            </table>
+        </section>
+    </main>
+    <script src="index.js"></script>
+</body>
+</html>

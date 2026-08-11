@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculo Flexion Simple | CIRSOC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Calculo a Flexion simple metodo CIRSOC 201-2005</h1>
+    </header>
+    <main>
+        <section class="input__section">
+            <h2>SECCION 1: INGRESAR DATOS </h2>
+            <div class="input__conteiner">
+                <h3>Datos Geometricos</h3>
+                <label>Ancho de la Seccion (cm):
+                    <input type="number" id="input_b" placeholder="Ej: 0,20m">
+                </label>
+                <label>Alto de la Seccion (cm):
+                    <input type="number" id="input_h" placeholder="Ej: 0,30m">
+                </label>
+                <label>Largo de la Viga (m):
+                    <input type="number" id="input_l" placeholder="Ej: 5m">
+                </label>
+                <h3>Materiales</h3>
+                <label>Resistencia del Hormigon (MPa):
+                    <input type="number" id="input_fc" placeholder="Ej: 21MPa">
+                </label>
+                <label>Fluencia del Acero (MPa):
+                    <input type="number" id="input_fy" placeholder="Ej: 420MPa">
+                </label>
+                <h3>Cargas</h3>
+                <label>Carga Viva (Kn):
+                    <input type="number" id="input_qd" placeholder="Ej: 2Kn/m">
+                </label>
+                <label>Carga muerta (Kn):
+                    <input type="number" id="input_ql" placeholder="Ej: 6,40Kn/m">
+                </label>
+            </div>
+        </section>
+        <section class="boton__conteiner">
+            <button id="boton_calcular">CACULAR</button>
+        </section>
+        <section class="seccion2__conteiner">
+            <h2>SECCION 2: SECCION DE ACERO</h2>
+            <h3>Resultado Seccion de Acero</h3>
+            <p id="resultado_Ka"></p>
+            <p id="resultado_As"></p>
+        </section>
+    </main>
+    <script src="java.js"></script>
+</body>
+</html>

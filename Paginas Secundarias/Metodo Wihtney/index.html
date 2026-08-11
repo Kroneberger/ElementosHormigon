@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Flexion Simple</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Calculadora Flexion Simple Metodo wihtney</h1>
+    </header>
+    <main>
+        <section class="input__conteiner">
+            <h3>Seccion 1: Ingresar Datos</h3>
+            <label>Ingrese el ancho de la seccion
+                <input type="number" id="input_b" placeholder="Ej: 12">
+            </label>
+            <label>Ingrese el alto de la seccion
+                <input type="number" id="input_h" placeholder="Ej: 58">
+            </label>
+            <label>Ingrese el momento
+                <input type="number" id="input_M" placeholder="Ej: 4.2 t*m">
+            </label>
+            <label>Ingrese la resistencia del Hormigon
+                <input type="number" id="input_fc" placeholder="Ej: 170kg/cm²">
+            </label>
+            <label>Ingrese la fluencia del acero
+                <input type="number" id="input_fy" placeholder="Ej: 4200kg/cm²">
+            </label>
+            <label>Ingrese la armadura
+                <select id="input_diametro">
+                    <option value="phi8">Ø8</option>
+                    <option value="phi10">Ø10</option>
+                    <option value="phi12">Ø12</option>
+                    <option value="phi16">Ø16</option>
+                    <option value="phi20">Ø20</option>
+                    <option value="phi25">Ø25</option>
+                </select>
+                <input type="number" id="input_barras" placeholder="Ej: 3 barras">
+            </label>
+        </section>
+        <p>Trabajamos con un coeficiente de seguridad de 1.75</p>
+        <section class="boton__conteiner">
+            <button  id="boton_calcular">CALCULAR</button>
+        </section>
+        <section class="resultado__conteiner">
+            <h3>Seccion 2: resultados:</h3>
+            <h4>Resultado w (Cuantia Mecanica):</h4>
+            <p id="resultado_w"></p>
+            <p id="frase_w"></p>
+            <h4>Resultado α (Alfa:)</h4>
+            <p id="resultado_alfa"></p>
+            <p id="frase_alfa"></p>
+            <h4>Resultado Mu (Momento Ultimo):</h4>
+            <p id="resultado_Mu"></p>
+            <p id="frase_Mu"></p>
+        </section>
+        <section class="resultado-final__conteiner">
+            <h3>Seccion 3: Resultados finales</h3>
+            <p>En esta seccion verificaremos: Mu / M <= 1.75</p>
+            <p id="resultado_final"></p>
+        </section>
+    </main>
+    <script src="index.js"></script>
+</body>
+</html>
