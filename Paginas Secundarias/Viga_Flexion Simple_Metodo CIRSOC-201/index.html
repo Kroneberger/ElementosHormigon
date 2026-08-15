@@ -4,25 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculo Flexion Simple | CIRSOC</title>
+    <link rel="stylesheet" href="../../General/secundario.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <h1>Calculo a Flexion simple metodo CIRSOC 201-2005</h1>
+    <header id="inicio">
+        <a href="../../index.html">VOLVER</a>
     </header>
     <main>
-        <section class="input__section">
-            <h2>SECCION 1: INGRESAR DATOS </h2>
+        <div >
+            <h1>CALCULO VIGA RECTANGULAR A FLEXION SIMPLE - CIRSOC 201-2005 </h2>
+        </div>
+        <section id="sectionPredimensionado">
+            <h2>Seccion 1: Datos para el Predimensionado</h2>
+            <div class="user__predimensionado">
+                <div class="input100w">
+                    <label>Largo de la Viga (m):
+                        <input type="number" id="input_l" placeholder="Ej: 5m">
+                    </label>
+                </div>
+                <div class="opcion" data-id="1" data-name="Viga Voladiza" data-value="8">
+                    <img src="imagenes/Voladiza.png" alt="Viga Voladiza">
+                </div>
+                <div class="opcion" data-id="2" data-name="Viga Simplemente Apoyada en ambos extremos" data-value="16">
+                    <img src="imagenes/Simplemente Apoyada.png" alt="Viga Simplemente Apoyada">
+                </div>
+                <div class="opcion" data-id="3" data-name="Viga Empotrada en un extremo y Apoyada en el otro" data-value="18.5">
+                    <img src="imagenes/Empotrada y Apoyada.png" alt="Viga Empotrada en un extremo y Apoyada en el otro">
+                </div>
+                <div class="opcion" data-id="4" data-name="Viga Empotrada En Ambos Extremos" data-value="21">
+                    <img src="imagenes/Doblemente Empotrada.png" alt="Viga Empotrada en Ambos Extremos">
+                </div>
+            </div>
+        </section>
+        <section class="input__section" id="sectionInputs">
+            <h2>SECCION 2: INGRESAR DATOS </h2>
             <div class="input__conteiner">
                 <h3>Datos Geometricos</h3>
                 <label>Ancho de la Seccion (cm):
                     <input type="number" id="input_b" placeholder="Ej: 0,20m">
-                </label>
-                <label>Alto de la Seccion (cm):
-                    <input type="number" id="input_h" placeholder="Ej: 0,30m">
-                </label>
-                <label>Largo de la Viga (m):
-                    <input type="number" id="input_l" placeholder="Ej: 5m">
                 </label>
                 <h3>Materiales</h3>
                 <label>Resistencia del Hormigon (MPa):
@@ -38,42 +61,91 @@
                 <label>Carga muerta (Kn):
                     <input type="number" id="input_ql" placeholder="Ej: 6,40Kn/m">
                 </label>
+                <input type="hidden" id="inputHidden">
             </div>
         </section>
-        <section class="boton__conteiner">
-            <button id="boton_calcular">CACULAR</button>
-        </section>
-        <section class="resultado__conteiner">
+        <div class="boton__conteiner">
+            <button id="boton_calcular" class="btnPrincipal">CACULAR</button>
+        </div>
+        <section class="resultado__conteiner" id="sectionResultados">
             <h2>Seccion 2: Resultados</h2>
             <h3>Datos del usuario</h3>
-            <table id="tabla_user"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
-                <tr id="fila_encabezados">
-                    <th>Tipo</th>
-                    <th>Valor</th>
-                    <th>Unidad</th>
-                    <th class="celda_significado">Significado</th>
-                </tr>
+            <table class="tablaPrincipal"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <thead>
+                    <tr id="fila_encabezados">
+                        <th>Desig.</th>
+                        <th>Valor</th>
+                        <th>Unidad</th>
+                        <th class="celda_significado">Significado</th>
+                    </tr>
+                </thead>
+                <tbody class="bodyTablaPrincipal" id="tabla_user"></tbody>
             </table>
             <h3>Primeros Resultados</h3>
-            <table id="tabla_result"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
-                <tr id="fila_encabezados">
-                    <th>Tipo</th>
-                    <th>Valor</th>
-                    <th>Unidad</th>
-                    <th class="celda_significado">Significado</th>
-                </tr>
+            <table class="tablaPrincipal"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <thead>
+                    <tr id="fila_encabezados">
+                        <th>Desig.</th>
+                        <th>Valor</th>
+                        <th>Unidad</th>
+                        <th class="celda_significado">Significado</th>
+                    </tr>
+                </thead>
+                <tbody class="bodyTablaPrincipal" id="tabla_result" ></tbody>
             </table>
             <h3>Armadura </h3>
-            <table id="tabla_As"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
-                <tr id="fila_encabezados">
-                    <th>Tipo</th>
-                    <th>Valor</th>
-                    <th>Unidad</th>
-                    <th class="celda_significado">Significado</th>
-                </tr>
+            <table  class="tablaPrincipal"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <thead>
+                    <tr id="fila_encabezados">
+                        <th>Desig.</th>
+                        <th>Valor</th>
+                        <th>Unidad</th>
+                        <th class="celda_significado">Significado</th>
+                    </tr>
+                </thead>
+                <tbody class="bodyTablaPrincipal" id="tabla_As"></tbody>
+            </table>
+            <h3>Opciones Armadura</h3>
+            <table  class="tablaPrincipal"> <!--Tablas: tr para filas, th para encabezados y td para datos-->
+                <thead>
+                    <tr id="fila_encabezados">
+                        <th>Diametro</th>
+                        <th>Valor Tabla</th>
+                        <th>Numero Barras</th>
+                        <th class="celda_significado">Resultado General</th>
+                    </tr>
+                </thead>
+                <tbody class="bodyTablaPrincipal" id="tabla_armadura"></tbody>
             </table>
         </section>
+        <section id="sectionArmadura">
+            <h2>SECCION 3: Armadura</h2>
+            <h3> Elije La Armadura Principal</h3>
+            <div id="opcionesArmadura">
+            </div>
+            <div class="boton__conteiner">
+                <button id="confirmarOp" class="btnPrincipal">Confirmar</button>
+            </div>
+            <input type="hidden" id="nViga">
+            <input type="hidden" id="vValor">
+            <input type="hidden" id="vGeneral">
+        </section>
+        <section>
+            <h2>Resultado Final</h2>
+            <table id="tabla_armaduraFinal">
+                <tr id="fila_encabezados">
+                    <th>Viga N°</th>
+                    <th>Valor Tabla</th>
+                    <th>Armadura Principal</th>
+                </tr>
+            </table>
+            <div class="boton__conteiner">
+                <button id="repetirBtn" class="btnSecundario">Repetir</button>
+                <button id="borrarBtn" class="btnSecundario">Borrar</button>
+                <button id="guardarBtn" class="btnSecundario">Guardar</button>
+            </div>
+        </section>
     </main>
-    <script src="java.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
